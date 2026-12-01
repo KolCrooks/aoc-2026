@@ -1,5 +1,6 @@
 import os;
 import dictionary;
+import std;
 
 struct OrderedItem {
     id: u64,
@@ -14,11 +15,14 @@ fn main() {
     var freq_table = dictionary<u64, u32> {};
 
     file_data.each_split('\n') {
-        let id = parse_uint(it);
-        freq_table.update(id, 0) { it++; };
+        if it.len > 0 {
+            let id = parse_uint(it);
+            freq_table.update(id, 0) { it++; };
+        }
     }
 
-    let item_heap: OrderedItem[>..] = [];
+    let item_max_heap: OrderedItem[>..] = [];
+    let item_min_heap: OrderedItem[>..] = [];
 
     freq_table.each() { k, v =>
         let item = OrderedItem {
@@ -26,16 +30,21 @@ fn main() {
             freq: v
         };
 
-        item_heap.heap_push(item) { i1, i2 => i1.freq > i2.freq }
+        item_max_heap.heap_push(item) { i1, i2 => i1.freq > i2.freq }
+        item_min_heap.heap_push(item) { i1, i2 => i1.freq < i2.freq }
     }
 
-    var res: u64 = 1;
+    var max_res: u64 = 1;
+    var min_res: u64 = 1;
 
     for i in 3 {
-        let item = item_heap.heap_pop() { i1, i2 => i1.freq > i2.freq };
-        res *= item.id;
-        print(i, ": ",  item);
+        let max_item = item_max_heap.heap_pop() { i1, i2 => i1.freq > i2.freq };
+        let min_item = item_min_heap.heap_pop() { i1, i2 => i1.freq < i2.freq };
+        max_res *= max_item.id;
+        min_res *= min_item.id;
+        print(i, ": ",  max_item, " ", min_item);
     }
 
-    print("all 3 * = ", res)
+    print("max all 3 * = ", max_res);
+    print("min all 3 * = ", min_res);
 }
