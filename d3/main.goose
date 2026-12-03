@@ -68,7 +68,7 @@ fn part2(grid: bool[:], width: i64) {
 
         for size in biggest_square {
             for kernel in kernels(size+1, width) {
-            let is_square = all(kernel) { grid[idx + it] };
+                let is_square = all(kernel) { grid[idx + it] };
                 if is_square {
                     squares += 1;
                 };
