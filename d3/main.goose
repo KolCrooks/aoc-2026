@@ -60,20 +60,6 @@ fn kernels(n: i64, row_width: i64) -> i64[4][] {
     ks
 }
 
-fn draw_grid(grid: bool[:], width: i64) {
-    each_chunk(grid, width) { chunk, _ =>
-        print(chunk.map() {
-            if it { '#' as u8 } else { '.' }
-        });
-    }
-}
-
-fn blank_grid(width: i64) -> bool[..] {
-    let bitgrid: bool[..] = [..width*width];
-    bitgrid.resize(width*width, false);
-    return bitgrid;
-}
-
 fn part2(grid: bool[:], width: i64) {
     var squares = 0;
     for idx in width*width {
